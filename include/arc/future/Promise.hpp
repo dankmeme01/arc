@@ -69,6 +69,8 @@ struct PromiseBase {
 
     template <typename T>
     void deliverOutput(T* value) {
+        // clang false positive as vtable is always initialized
+        [[clang::suppress]]
         m_vtable->deliverOutput(this, value);
     }
 

@@ -34,8 +34,7 @@ const SignalKind SignalKind::User2{SIGUSR2};
 #endif
 
 Signal::Signal(SignalKind kind)
-    : m_kind(kind),
-      m_notified() {}
+    : m_kind(kind) {}
 
 bool Signal::poll(Context& cx) {
     if (!m_notified) {
